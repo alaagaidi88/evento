@@ -1,0 +1,20 @@
+$kind: http-request
+description: Malformed raw JSON exercises the HTTP message conversion error path.
+url: "{{baseUrl}}/venues"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"name":'
+auth:
+  type: basic
+  credentials:
+    username: "{{adminEmail}}"
+    password: "{{adminPassword}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('HTTP 400', () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 4000

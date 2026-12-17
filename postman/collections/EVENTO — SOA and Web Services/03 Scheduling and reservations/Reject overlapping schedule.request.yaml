@@ -1,0 +1,20 @@
+$kind: http-request
+description: The venue is already booked in this time interval.
+url: "{{baseUrl}}/sessions"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"eventId":{{eventId}},"venueId":{{venueId}},"startsAt":"{{start}}","endsAt":"{{end}}","status":"SCHEDULED","standard":25,"premium":40,"vip":60}'
+auth:
+  type: basic
+  credentials:
+    username: "{{organizerEmail}}"
+    password: "{{organizerPassword}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('HTTP 409', () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 5000

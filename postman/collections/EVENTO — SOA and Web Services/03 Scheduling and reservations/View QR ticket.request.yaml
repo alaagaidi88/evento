@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/tickets/{{ticketCode}}"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: basic
+  credentials:
+    username: "{{customerEmail}}"
+    password: "{{customerPassword}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200', () => pm.response.to.have.status(200));
+      pm.test('Ticket has a PNG QR code', () => pm.expect(pm.response.json().qrCode).to.match(/^data:image\/png;base64,/));
+    language: text/javascript
+order: 11000

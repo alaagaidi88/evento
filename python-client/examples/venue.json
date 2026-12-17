@@ -1,0 +1,11 @@
+{
+  "name": "Atelier Theatre",
+  "type": "THEATRE",
+  "address": "Tunis",
+  "description": "A small black box for new productions.",
+  "capacity": 120,
+  "status": "ACTIVE",
+  "imageUrl": "",
+  "equipment": "lighting, sound",
+  "hirePrice": 600
+}

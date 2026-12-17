@@ -1,0 +1,21 @@
+$kind: collection
+description: Run folders in order using an EVENTO demo database. Each complete run creates its own booking fixture and archives it in the final request. Run in Collection Runner to carry generated IDs across requests. The credentials are development samples.
+variables:
+  baseUrl: http://localhost:8080/api
+  adminEmail: admin@evento.test
+  adminPassword: AdminDemo!2026
+  organizerEmail: organizer@evento.test
+  organizerPassword: OrganizerDemo!2026
+  customerEmail: customer@evento.test
+  customerPassword: CustomerDemo!2026
+  runId: ""
+  crudVenueId: ""
+  venueId: ""
+  eventId: ""
+  seatId: ""
+  sessionId: ""
+  reservationId: ""
+  ticketCode: ""
+  date: ""
+  start: ""
+  end: ""

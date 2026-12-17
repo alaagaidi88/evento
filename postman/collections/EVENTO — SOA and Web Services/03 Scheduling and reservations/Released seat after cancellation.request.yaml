@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{sessionId}}/availability"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200', () => pm.response.to.have.status(200));
+      pm.test('Seat available = true', () => { const seat = pm.response.json().find(item => item.id === Number(pm.collectionVariables.get('seatId'))); pm.expect(seat.available).to.eql(true); });
+    language: text/javascript
+order: 13000

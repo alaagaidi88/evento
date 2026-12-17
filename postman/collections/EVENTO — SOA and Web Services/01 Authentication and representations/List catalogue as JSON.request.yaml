@@ -1,0 +1,25 @@
+$kind: http-request
+description: Public event catalogue, no credentials required.
+url: "{{baseUrl}}/events"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const now = new Date();
+      pm.collectionVariables.set('runId', String(now.getTime()));
+      const start = new Date(now.getTime() + 40 * 86400000);
+      const end = new Date(start.getTime() + 90 * 60000);
+      pm.collectionVariables.set('date', start.toISOString().slice(0, 10));
+      pm.collectionVariables.set('start', start.toISOString().slice(0, 19));
+      pm.collectionVariables.set('end', end.toISOString().slice(0, 19));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200', () => pm.response.to.have.status(200));
+      pm.test('Response contains a JSON array', () => pm.expect(pm.response.json()).to.be.an('array'));
+    language: text/javascript
+order: 1000

@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/reservations"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"sessionId":{{sessionId}},"seatIds":[{{seatId}}]}'
+auth:
+  type: basic
+  credentials:
+    username: "{{customerEmail}}"
+    password: "{{customerPassword}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('HTTP 409', () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 10000

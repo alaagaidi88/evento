@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/reservations"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"sessionId":{{sessionId}},"seatIds":[{{seatId}}]}'
+auth:
+  type: basic
+  credentials:
+    username: "{{customerEmail}}"
+    password: "{{customerPassword}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 201', () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) pm.collectionVariables.set('reservationId', pm.response.json().id);
+      if (pm.response.code === 201) pm.collectionVariables.set('ticketCode', pm.response.json().tickets[0]);
+      pm.test('Server calculates the ticket total', () => pm.expect(pm.response.json().total).to.eql(25));
+    language: text/javascript
+order: 8000

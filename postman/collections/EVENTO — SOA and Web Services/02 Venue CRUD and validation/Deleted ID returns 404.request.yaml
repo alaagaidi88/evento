@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/venues/{{crudVenueId}}"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('HTTP 404', () => pm.response.to.have.status(404));
+    language: text/javascript
+order: 7000

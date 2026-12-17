@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/venues/{{crudVenueId}}"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200', () => pm.response.to.have.status(200));
+      pm.test('Created venue is returned', () => pm.expect(pm.response.json().name).to.include(pm.collectionVariables.get('runId')));
+    language: text/javascript
+order: 2000

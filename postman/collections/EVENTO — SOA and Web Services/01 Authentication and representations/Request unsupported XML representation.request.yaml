@@ -1,0 +1,13 @@
+$kind: http-request
+description: This API advertises JSON. Spring rejects text/xml with 406.
+url: "{{baseUrl}}/venues"
+method: GET
+headers:
+  Accept: text/xml
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('HTTP 406', () => pm.response.to.have.status(406));
+    language: text/javascript
+order: 2000

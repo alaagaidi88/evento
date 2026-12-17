@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"eventId":{{eventId}},"venueId":{{venueId}},"startsAt":"{{start}}","endsAt":"{{end}}","status":"SCHEDULED","standard":25,"premium":40,"vip":60}'
+auth:
+  type: basic
+  credentials:
+    username: "{{organizerEmail}}"
+    password: "{{organizerPassword}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 201', () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) pm.collectionVariables.set('sessionId', pm.response.json().id);
+    language: text/javascript
+order: 4000

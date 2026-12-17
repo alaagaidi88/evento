@@ -1,0 +1,14 @@
+.env
+target/
+node_modules/
+dist/
+__pycache__/
+.venv/
+
+.env.*
+!.env.example
+*.log
+.vs/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/venues/{{venueId}}"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Postman Demo {{runId}}",
+      "type": "THEATRE",
+      "address": "Tunis",
+      "description": "Postman integration fixture",
+      "capacity": 25,
+      "status": "INACTIVE",
+      "imageUrl": "",
+      "equipment": "sound, lighting",
+      "hirePrice": 100
+    }
+auth:
+  type: basic
+  credentials:
+    username: "{{adminEmail}}"
+    password: "{{adminPassword}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('HTTP 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 17000
