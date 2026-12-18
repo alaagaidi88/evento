@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start runner-local MySQL
+        run: sudo systemctl start mysql
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build React client
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Package API
+        run: mvn -B -ntp -f backend/pom.xml verify
+      - name: Check concurrent bookings and ticket cancellation
+        env:
+          EVENTO_DB_USER: root
+          EVENTO_DB_PASSWORD: root
+          EVENTO_SEED: 'true'
+        run: |
+          mysql -uroot -proot -e 'CREATE DATABASE evento_db'
+          python3 -m venv .venv
+          .venv/bin/pip install -r python-client/requirements.txt
+          java -jar backend/target/*.jar &
+          curl -fsS --retry 30 --retry-connrefused --retry-delay 2 http://localhost:8080/api/events -o /dev/null
+          .venv/bin/python python-client/smoke_test.py
