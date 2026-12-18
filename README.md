@@ -1,5 +1,7 @@
 # EVENTO
 
+**[Live Demo](https://alaagaidi88.github.io/evento/)** · Reserve a seat and open a sample QR ticket. Demo data stays in this browser tab.
+
 An event booking platform for audiences, organizers and venue managers. Choose a performance and session, reserve seats and receive printable QR tickets.
 
 **Java 17 · Spring Boot · React · MySQL 8 · Flyway · Python**
